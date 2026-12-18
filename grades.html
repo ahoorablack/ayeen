@@ -2,54 +2,72 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>نمرات</title>
+  <title>نمره تکلیف</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
     body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 35px 30px; border-radius: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); width: 100%; max-width: 600px; text-align: center; }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 35px 30px; border-radius: 24px; width: 100%; max-width: 650px; text-align: center; }
     h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
     .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 25px; }
-    .row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 12px 16px; margin: 8px 0; border-radius: 12px; color: #fff; font-size: 13px; }
-    .grade { color: #4ade80; font-weight: bold; font-size: 16px; }
-    input { padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; width: 60px; text-align: center; }
-    button { margin-top: 15px; padding: 12px 24px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    .student-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 10px 14px; margin: 6px 0; border-radius: 12px; color: #fff; font-size: 13px; }
+    .student-name { flex: 1; text-align: right; }
+    .grade-input { width: 70px; padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #4ade80; text-align: center; font-size: 15px; font-weight: bold; }
     .logout { display: inline-block; margin-top: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
-    .logout:hover { color: #fff; }
+    .search { width: 100%; padding: 10px 14px; margin-bottom: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 13px; }
+    .search::placeholder { color: rgba(255,255,255,0.4); }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>📊 نمرات</h1>
+    <h1>📝 نمره تکلیف</h1>
     <p class="sub">کلاس هفتم</p>
     <div id="list"></div>
-    <a href="menu.html" class="logout">← بازگشت به منو</a>
+    <a href="menu.html" class="logout">← بازگشت به خانه</a>
   </div>
-
   <script>
     var role = localStorage.getItem('role');
     if (!role) window.location.href = 'index.html';
-
-    var subjects = ['ریاضی', 'علوم', 'فارسی', 'انگلیسی', 'عربی', 'مطالعات'];
-    var grades = JSON.parse(localStorage.getItem('grades') || '{}');
-    var username = localStorage.getItem('username');
-
+    var students = [
+      { name: "یزدان ابراهیمی", user: "yazdan_ebrahimi" }, { name: "بهراد اندایش", user: "behrad_andaiesh" },
+      { name: "ماهان برومندزاده", user: "mahan_boromandzade" }, { name: "اهورا منصوری", user: "ahoora_mansouri" },
+      { name: "آرین چوک‌زادگان", user: "arian_chokzadegan" }, { name: "شایان پورابراهیمی", user: "shayan_porebrahimi" },
+      { name: "آرشیا بادی‌نشین", user: "arshia_badieneshin" }, { name: "امیرحسین ثابت", user: "amirhossein_sabet" },
+      { name: "امیرحسین قمشی", user: "amirhossein_ghomshi" }, { name: "امیرحسین موسوی", user: "amirhossein_mousavi" },
+      { name: "امیرحسین کریمیان", user: "amirhossein_karimian" }, { name: "آراد کریمی", user: "arad_karimi" },
+      { name: "علی عبدالخانی", user: "ali_abdolkhani" }, { name: "علی‌برهان بانی‌خواندان", user: "aliborhan_banikhandan" },
+      { name: "هیراد شیخ‌زاده", user: "hirad_sheikhzade" }, { name: "محمدرایین دهنوی", user: "mohammadraiin_dehnavi" },
+      { name: "مهدی فیاض‌اصل", user: "mehdifaiaz_asl" }, { name: "اوستا حصار", user: "avesta_hesar" },
+      { name: "امیرمحمد فتح‌اللهی", user: "amirmohammad_fatolahi" }, { name: "محمدامین بهرامی", user: "mohammadamin_bahrami" },
+      { name: "کیوان بالی‌پور", user: "keyvan_balipour" }, { name: "کارن براتی", user: "karen_barati" },
+      { name: "محمد‌محراب مصباح", user: "mohammadmehrab_mesbah" }, { name: "محمدجواد عویدی‌اهوازی", user: "mohammadjavad_oveidiahvazi" },
+      { name: "اهورا باقرزاده", user: "ahoora_bagherzade" }, { name: "علی‌اصغر ستاری", user: "aliasghar_satari" },
+      { name: "آراد سازنگیر", user: "arad_sozangir" }
+    ];
+    var grades = JSON.parse(localStorage.getItem('homeworkGrades') || '{}');
     var list = document.getElementById('list');
-
-    if (role === 'teacher') {
-      list.innerHTML = subjects.map(function(s) {
-        var val = grades[s] || '';
-        return '<div class="row"><span>' + s + '</span><input type="number" min="0" max="20" value="' + val + '" onchange="saveGrade(\'' + s + '\', this.value)"></div>';
-      }).join('');
+    var currentUser = localStorage.getItem('username');
+    if (role === 'teacher' || role === 'assistant' || role === 'creator') {
+      list.innerHTML = '<input type="text" class="search" id="search" placeholder="🔍 جستجوی نام دانش‌آموز..." oninput="filterStudents()"><div id="studentsList"></div>';
+      renderStudents(students);
+      function renderStudents(arr) {
+        document.getElementById('studentsList').innerHTML = arr.map(function(s) {
+          var val = grades[s.user] || '';
+          return '<div class="student-row"><span class="student-name">' + s.name + '</span><input type="number" class="grade-input" min="0" max="20" value="' + val + '" placeholder="—" onchange="saveGrade(\'' + s.user + '\', this.value)"></div>';
+        }).join('');
+      }
+      window.filterStudents = function() {
+        var q = document.getElementById('search').value.trim();
+        renderStudents(students.filter(function(s) { return s.name.indexOf(q) !== -1 || s.user.indexOf(q) !== -1; }));
+      };
+      window.saveGrade = function(user, value) {
+        if (value === '') delete grades[user]; else grades[user] = value;
+        localStorage.setItem('homeworkGrades', JSON.stringify(grades));
+      };
     } else {
-      list.innerHTML = subjects.map(function(s) {
-        var val = grades[s] || '—';
-        return '<div class="row"><span>' + s + '</span><span class="grade">' + val + '</span></div>';
-      }).join('');
-    }
-
-    function saveGrade(subject, value) {
-      grades[subject] = value;
-      localStorage.setItem('grades', JSON.stringify(grades));
+      var myGrade = grades[currentUser];
+      var myName = 'دانش‌آموز';
+      students.forEach(function(s) { if (s.user === currentUser) myName = s.name; });
+      list.innerHTML = '<div style="background:rgba(102,126,234,0.15);border:1px solid rgba(102,126,234,0.4);padding:25px;border-radius:16px;margin:15px 0;"><div style="color:rgba(255,255,255,0.7);font-size:13px;margin-bottom:8px;">' + myName + '</div><div style="color:#4ade80;font-size:48px;font-weight:bold;">' + (myGrade || '—') + '</div><div style="color:rgba(255,255,255,0.5);font-size:11px;margin-top:8px;">نمره تکلیف</div></div>';
     }
   </script>
 </body>
