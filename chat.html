@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>چت آنلاین</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 30px; border-radius: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); width: 100%; max-width: 500px; text-align: center; }
+    h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
+    .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 20px; }
+    .chat-box { background: rgba(0,0,0,0.25); border-radius: 14px; padding: 14px; height: 280px; overflow-y: auto; text-align: right; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); }
+    .msg { margin: 8px 0; padding: 10px 14px; border-radius: 12px; font-size: 13px; max-width: 85%; word-wrap: break-word; }
+    .msg.other { background: rgba(255,255,255,0.1); color: #fff; margin-left: auto; text-align: right; }
+    .msg.me { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; margin-right: auto; }
+    .msg .sender { font-size: 10px; opacity: 0.7; display: block; margin-bottom: 4px; }
+    .input-row { display: flex; gap: 8px; }
+    input[type="text"] { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-size: 13px; }
+    input[type="text"]::placeholder { color: rgba(255,255,255,0.4); }
+    input[type="text"]:focus { outline: none; border-color: #667eea; }
+    button { padding: 12px 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; }
+    .logout { display: inline-block; margin-top: 16px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
+    .logout:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💬 چت آنلاین</h1>
+    <p class="sub">کلاس هفتم</p>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="input-row">
+      <input type="text" id="msgInput" placeholder="پیامت رو بنویس..." onkeydown="if(event.key==='Enter') sendMsg()">
+      <button onclick="sendMsg()">ارسال</button>
+    </div>
+    <a href="menu.html" class="logout">← بازگشت به منو</a>
+  </div>
+
+  <script>
+    var role = localStorage.getItem('role');
+    if (!role) window.location.href = 'index.html';
+
+    var username = localStorage.getItem('username') || 'ناشناس';
+    var chatBox = document.getElementById('chatBox');
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    function render() {
+      var messages = JSON.parse(localStorage.getItem('chat') || '[]');
+      chatBox.innerHTML = messages.map(function(m) {
+        var cls = m.sender === username ? 'me' : 'other';
+        return '<div class="msg ' + cls + '"><span class="sender">' + escapeHtml(m.sender) + '</span>' + escapeHtml(m.text) + '</div>';
+      }).join('');
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendMsg() {
+      var input = document.getElementById('msgInput');
+      var text = input.value.trim();
+      if (!text) return;
+
+      var messages = JSON.parse(localStorage.getItem('chat') || '[]');
+      messages.push({
+        sender: username,
+        text: text,
+        time: new Date().toISOString()
+      });
+      localStorage.setItem('chat', JSON.stringify(messages));
+      input.value = '';
+      render();
+    }
+
+    render();
+    setInterval(render, 2000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نمرات</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 35px 30px; border-radius: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); width: 100%; max-width: 600px; text-align: center; }
+    h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
+    .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 25px; }
+    .row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 12px 16px; margin: 8px 0; border-radius: 12px; color: #fff; font-size: 13px; }
+    .grade { color: #4ade80; font-weight: bold; font-size: 16px; }
+    input { padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; width: 60px; text-align: center; }
+    button { margin-top: 15px; padding: 12px 24px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    .logout { display: inline-block; margin-top: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
+    .logout:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📊 نمرات</h1>
+    <p class="sub">کلاس هفتم</p>
+    <div id="list"></div>
+    <a href="menu.html" class="logout">← بازگشت به منو</a>
+  </div>
+
+  <script>
+    var role = localStorage.getItem('role');
+    if (!role) window.location.href = 'index.html';
+
+    var subjects = ['ریاضی', 'علوم', 'فارسی', 'انگلیسی', 'عربی', 'مطالعات'];
+    var grades = JSON.parse(localStorage.getItem('grades') || '{}');
+    var username = localStorage.getItem('username');
+
+    var list = document.getElementById('list');
+
+    if (role === 'teacher') {
+      list.innerHTML = subjects.map(function(s) {
+        var val = grades[s] || '';
+        return '<div class="row"><span>' + s + '</span><input type="number" min="0" max="20" value="' + val + '" onchange="saveGrade(\'' + s + '\', this.value)"></div>';
+      }).join('');
+    } else {
+      list.innerHTML = subjects.map(function(s) {
+        var val = grades[s] || '—';
+        return '<div class="row"><span>' + s + '</span><span class="grade">' + val + '</span></div>';
+      }).join('');
+    }
+
+    function saveGrade(subject, value) {
+      grades[subject] = value;
+      localStorage.setItem('grades', JSON.stringify(grades));
+    }
+  </script>
+</body>
+</html>

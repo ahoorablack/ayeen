@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تنظیمات</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 35px 30px; border-radius: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); width: 100%; max-width: 500px; text-align: center; }
+    h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
+    .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 25px; }
+    .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+    .btn-blue { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+    .btn-red { background: rgba(220,38,38,0.8); color: white; }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); color: white; }
+    .btn:hover { transform: translateY(-2px); }
+    .logout { display: inline-block; margin-top: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
+    .logout:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚙️ تنظیمات</h1>
+    <p class="sub">مدیریت سامانه</p>
+
+    <button class="btn btn-green" onclick="exportData()">📤 خروجی گرفتن از داده‌ها</button>
+    <button class="btn btn-red" onclick="clearAll()">🗑️ پاک کردن همه داده‌ها</button>
+
+    <a href="menu.html" class="logout">← بازگشت به منو</a>
+  </div>
+
+  <script>
+    if (localStorage.getItem('role') !== 'teacher') window.location.href = 'index.html';
+
+    function exportData() {
+      var data = {
+        homeworks: JSON.parse(localStorage.getItem('homeworks') || '[]'),
+        grades: JSON.parse(localStorage.getItem('grades') || '{}'),
+        exams: JSON.parse(localStorage.getItem('exams') || '[]'),
+        chat: JSON.parse(localStorage.getItem('chat') || '[]')
+      };
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'school-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAll() {
+      if (confirm('مطمئنی همه داده‌ها پاک بشن؟')) {
+        localStorage.removeItem('homeworks');
+        localStorage.removeItem('grades');
+        localStorage.removeItem('exams');
+        localStorage.removeItem('chat');
+        alert('✅ همه داده‌ها پاک شد');
+      }
+    }
+  </script>
+</body>
+</html>
