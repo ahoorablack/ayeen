@@ -24,7 +24,8 @@
   </div>
   <script>
     if (localStorage.getItem('role') !== 'creator') window.location.href = 'index.html';
-    var users = {
+
+    var defaultRoles = {
       "ahoora_mansouri": "creator", "gheibi": "teacher", "keyvan_balipour": "assistant",
       "mehdifaiaz_asl": "assistant", "yazdan_ebrahimi": "student", "behrad_andaiesh": "student",
       "mahan_boromandzade": "student", "arian_chokzadegan": "student", "shayan_porebrahimi": "student",
@@ -36,17 +37,20 @@
       "mohammadjavad_oveidiahvazi": "student", "ahoora_bagherzade": "student", "aliasghar_satari": "student",
       "arad_sozangir": "student"
     };
+
     var list = document.getElementById('list');
-    list.innerHTML = Object.keys(users).map(function(u) {
+    list.innerHTML = Object.keys(defaultRoles).map(function(u) {
+      var currentRole = localStorage.getItem('role_' + u) || defaultRoles[u];
       return '<div class="row"><span>' + u + '</span>' +
         '<select id="role_' + u + '">' +
-          '<option value="student"' + (users[u] === 'student' ? ' selected' : '') + '>دانش‌آموز</option>' +
-          '<option value="assistant"' + (users[u] === 'assistant' ? ' selected' : '') + '>همیار معلم</option>' +
-          '<option value="teacher"' + (users[u] === 'teacher' ? ' selected' : '') + '>معلم</option>' +
-          '<option value="creator"' + (users[u] === 'creator' ? ' selected' : '') + '>سازنده</option>' +
+          '<option value="student"' + (currentRole === 'student' ? ' selected' : '') + '>دانش‌آموز</option>' +
+          '<option value="assistant"' + (currentRole === 'assistant' ? ' selected' : '') + '>همیار معلم</option>' +
+          '<option value="teacher"' + (currentRole === 'teacher' ? ' selected' : '') + '>معلم</option>' +
+          '<option value="creator"' + (currentRole === 'creator' ? ' selected' : '') + '>سازنده</option>' +
         '</select>' +
         '<button onclick="changeRole(\'' + u + '\')">ذخیره</button></div>';
     }).join('');
+
     function changeRole(u) {
       var newRole = document.getElementById('role_' + u).value;
       localStorage.setItem('role_' + u, newRole);
