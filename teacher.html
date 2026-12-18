@@ -15,3 +15,43 @@
     .stat strong { color: #a5b4fc; font-size: 16px; display: block; }
     .empty { color: rgba(255,255,255,0.5); padding: 40px 0; font-size: 14px; }
     .hw { border: 1px solid rgba(255,255,255,0.15); padding: 16px; margin: 12px 0; border-radius: 14px; text-align: right; background: rgba(255,255,255,0.05); }
+    .hw-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    .hw-header strong { color: #fff; font-size: 14px; }
+    .badge { background: rgba(102,126,234,0.3); color: #a5b4fc; padding: 3px 12px; border-radius: 12px; font-size: 11px; border: 1px solid rgba(102,126,234,0.4); }
+    .hw-body { color: rgba(255,255,255,0.65); font-size: 12px; line-height: 1.9; }
+    .download { display: inline-block; margin-top: 10px; padding: 7px 16px; background: linear-gradient(135deg, #16a34a, #15803d); color: white; text-decoration: none; border-radius: 8px; font-size: 12px; }
+    button.danger { width: 100%; padding: 13px; margin-top: 22px; background: rgba(220,38,38,0.8); color: white; border: none; border-radius: 12px; font-size: 14px; cursor: pointer; }
+    .back-btn { display: inline-block; margin-top: 16px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">👨‍🏫</div>
+    <h1>تکالیف ارسال‌شده</h1>
+    <p class="sub">کلاس هفتم</p>
+    <div class="stats" id="stats"></div>
+    <div id="list">در حال بارگذاری...</div>
+    <button class="danger" onclick="clearAll()">🗑️ پاک کردن همه تکالیف</button>
+    <br>
+    <a href="menu.html" class="back-btn">← بازگشت به خانه</a>
+  </div>
+  <script>
+    if (localStorage.getItem('role') !== 'teacher' && localStorage.getItem('role') !== 'assistant' && localStorage.getItem('role') !== 'creator') window.location.href = 'index.html';
+    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function render() {
+      var homeworks = JSON.parse(localStorage.getItem('homeworks') || '[]');
+      var list = document.getElementById('list');
+      var stats = document.getElementById('stats');
+      if (homeworks.length === 0) { stats.innerHTML = ''; list.innerHTML = '<p class="empty">هنوز هیچ تکلیفی ارسال نشده 📭</p>'; return; }
+      var students = new Set(homeworks.map(function(h) { return h.username; }));
+      stats.innerHTML = '<div class="stat"><strong>' + homeworks.length + '</strong>تکلیف</div><div class="stat"><strong>' + students.size + '</strong>دانش‌آموز</div>';
+      homeworks.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
+      list.innerHTML = homeworks.map(function(hw) {
+        return '<div class="hw"><div class="hw-header"><strong>' + escapeHtml(hw.studentName) + '</strong><span class="badge">' + escapeHtml(hw.title) + '</span></div><div class="hw-body">👤 ' + escapeHtml(hw.username) + '<br>📎 ' + escapeHtml(hw.fileName) + ' — ' + (hw.fileSize / 1024).toFixed(1) + ' KB<br>🕐 ' + new Date(hw.date).toLocaleString('fa-IR') + '</div><a class="download" href="' + hw.fileData + '" download="' + escapeHtml(hw.fileName) + '">⬇️ دانلود فایل</a></div>';
+      }).join('');
+    }
+    function clearAll() { if (confirm('مطمئنی همه تکالیف پاک بشن؟')) { localStorage.removeItem('homeworks'); render(); } }
+    render();
+  </script>
+</body>
+</html>
