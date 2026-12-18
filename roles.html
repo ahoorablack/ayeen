@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تغییر درجات</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 30px; border-radius: 24px; width: 100%; max-width: 600px; text-align: center; }
+    h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
+    .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 20px; }
+    .row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 10px 14px; margin: 6px 0; border-radius: 12px; color: #fff; font-size: 13px; }
+    .row select { padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #2a2a4a; color: #fff; }
+    .row button { padding: 8px 16px; background: #16a34a; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+    .back-btn { display: inline-block; margin-top: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⭐ تغییر درجات</h1>
+    <p class="sub">مدیریت نقش کاربران</p>
+    <div id="list"></div>
+    <a href="menu.html" class="back-btn">← بازگشت به خانه</a>
+  </div>
+  <script>
+    if (localStorage.getItem('role') !== 'creator') window.location.href = 'index.html';
+    var users = {
+      "ahoora_mansouri": "creator", "gheibi": "teacher", "keyvan_balipour": "assistant",
+      "mehdifaiaz_asl": "assistant", "yazdan_ebrahimi": "student", "behrad_andaiesh": "student",
+      "mahan_boromandzade": "student", "arian_chokzadegan": "student", "shayan_porebrahimi": "student",
+      "arshia_badieneshin": "student", "amirhossein_sabet": "student", "amirhossein_ghomshi": "student",
+      "amirhossein_mousavi": "student", "amirhossein_karimian": "student", "arad_karimi": "student",
+      "ali_abdolkhani": "student", "aliborhan_banikhandan": "student", "hirad_sheikhzade": "student",
+      "mohammadraiin_dehnavi": "student", "avesta_hesar": "student", "amirmohammad_fatolahi": "student",
+      "mohammadamin_bahrami": "student", "karen_barati": "student", "mohammadmehrab_mesbah": "student",
+      "mohammadjavad_oveidiahvazi": "student", "ahoora_bagherzade": "student", "aliasghar_satari": "student",
+      "arad_sozangir": "student"
+    };
+    var list = document.getElementById('list');
+    list.innerHTML = Object.keys(users).map(function(u) {
+      return '<div class="row"><span>' + u + '</span>' +
+        '<select id="role_' + u + '">' +
+          '<option value="student"' + (users[u] === 'student' ? ' selected' : '') + '>دانش‌آموز</option>' +
+          '<option value="assistant"' + (users[u] === 'assistant' ? ' selected' : '') + '>همیار معلم</option>' +
+          '<option value="teacher"' + (users[u] === 'teacher' ? ' selected' : '') + '>معلم</option>' +
+          '<option value="creator"' + (users[u] === 'creator' ? ' selected' : '') + '>سازنده</option>' +
+        '</select>' +
+        '<button onclick="changeRole(\'' + u + '\')">ذخیره</button></div>';
+    }).join('');
+    function changeRole(u) {
+      var newRole = document.getElementById('role_' + u).value;
+      localStorage.setItem('role_' + u, newRole);
+      alert('✅ نقش ' + u + ' به ' + newRole + ' تغییر کرد');
+    }
+  </script>
+</body>
+</html>
