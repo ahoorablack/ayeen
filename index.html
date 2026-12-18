@@ -40,7 +40,7 @@
     <div class="footer">© سامانه تکلیف — کلاس هفتم</div>
   </div>
   <script>
-    var users = {
+    var defaultUsers = {
       "ahoora_mansouri": { password: "g7St", role: "creator" },
       "gheibi": { password: "M7k#9Qp", role: "teacher" },
       "keyvan_balipour": { password: "p6Pc", role: "assistant" },
@@ -70,12 +70,19 @@
       "aliasghar_satari": { password: "z1Um", role: "student" },
       "arad_sozangir": { password: "b4Vo", role: "student" }
     };
+
     function login() {
       var u = document.getElementById('username').value.trim();
       var p = document.getElementById('password').value.trim();
       var err = document.getElementById('error');
-      if (users[u] && users[u].password === p) {
-        localStorage.setItem('role', users[u].role);
+
+      var savedPassword = localStorage.getItem('pw_' + u);
+      var savedRole = localStorage.getItem('role_' + u);
+      var expectedPassword = savedPassword || (defaultUsers[u] ? defaultUsers[u].password : null);
+      var expectedRole = savedRole || (defaultUsers[u] ? defaultUsers[u].role : null);
+
+      if (expectedPassword && expectedPassword === p) {
+        localStorage.setItem('role', expectedRole);
         localStorage.setItem('username', u);
         window.location.href = 'menu.html';
       } else {
