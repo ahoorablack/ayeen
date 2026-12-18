@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>ارسال تکلیف</title>
+  <title>آپلود تکلیف</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
     body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
@@ -27,38 +27,98 @@
 <body>
   <div class="card">
     <div class="logo">📤</div>
-    <h1>ارسال تکلیف</h1>
+    <h1>آپلود تکلیف</h1>
     <p class="sub">کلاس هفتم</p>
-    <div class="input-group"><span class="input-icon">👤</span><input type="text" id="studentName" placeholder="نام و نام خانوادگی"></div>
-    <div class="input-group"><span class="input-icon">📝</span><input type="text" id="title" placeholder="عنوان تکلیف"></div>
-    <div class="file-box"><input type="file" id="file" onchange="showFileName()"><div class="file-label" id="fileLabel">📎 <strong>انتخاب فایل</strong> یا کشیدن و رها کردن</div></div>
-    <button onclick="upload()">آپلود تکلیف</button>
+
+    <div class="input-group">
+      <span class="input-icon">👤</span>
+      <input type="text" id="studentName" placeholder="نام و نام خانوادگی">
+    </div>
+
+    <div class="input-group">
+      <span class="input-icon">📝</span>
+      <input type="text" id="title" placeholder="عنوان تکلیف">
+    </div>
+
+    <div class="file-box">
+      <input type="file" id="file" onchange="showFileName()">
+      <div class="file-label" id="fileLabel">📎 <strong>انتخاب فایل</strong></div>
+    </div>
+
+    <button onclick="upload()">آپلود به GitHub</button>
     <p class="msg" id="msg"></p>
     <a href="menu.html" class="back-btn">← بازگشت به خانه</a>
   </div>
+
   <script>
-    if (localStorage.getItem('role') !== 'student' && localStorage.getItem('role') !== 'assistant' && localStorage.getItem('role') !== 'teacher' && localStorage.getItem('role') !== 'creator') window.location.href = 'index.html';
+    // ⚠️ این سه خط رو با اطلاعات خودت عوض کن
+    const GITHUB_TOKEN = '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';
+    const GITHUB_OWNER = 'ahoorablack';
+    const GITHUB_REPO = 'ayeen';
+
+    if (localStorage.getItem('role') !== 'student' && localStorage.getItem('role') !== 'assistant' && localStorage.getItem('role') !== 'teacher' && localStorage.getItem('role') !== 'creator') {
+      window.location.href = 'index.html';
+    }
+
     function showFileName() {
       var file = document.getElementById('file').files[0];
-      if (file) document.getElementById('fileLabel').innerHTML = '📎 <strong>' + file.name + '</strong> (' + (file.size / 1024).toFixed(1) + ' KB)';
+      if (file) {
+        document.getElementById('fileLabel').innerHTML = '📎 <strong>' + file.name + '</strong> (' + (file.size / 1024).toFixed(1) + ' KB)';
+      }
     }
+
     function upload() {
       var name = document.getElementById('studentName').value.trim();
       var title = document.getElementById('title').value.trim();
       var file = document.getElementById('file').files[0];
       var msg = document.getElementById('msg');
-      if (!name || !title || !file) { msg.textContent = '⚠️ همه فیلدها رو پر کن'; msg.className = 'msg error'; return; }
+
+      if (!name || !title || !file) {
+        msg.textContent = '⚠️ همه فیلدها رو پر کن';
+        msg.className = 'msg error';
+        return;
+      }
+
+      msg.textContent = 'در حال آپلود...';
+      msg.className = 'msg';
+
       var reader = new FileReader();
       reader.onload = function() {
-        var homeworks = JSON.parse(localStorage.getItem('homeworks') || '[]');
-        homeworks.push({ id: Date.now(), studentName: name, username: localStorage.getItem('username') || 'student', title: title, fileName: file.name, fileSize: file.size, fileData: reader.result, date: new Date().toISOString() });
-        localStorage.setItem('homeworks', JSON.stringify(homeworks));
-        msg.textContent = '✅ تکلیف با موفقیت ارسال شد!';
-        msg.className = 'msg success';
-        document.getElementById('studentName').value = '';
-        document.getElementById('title').value = '';
-        document.getElementById('file').value = '';
-        document.getElementById('fileLabel').innerHTML = '📎 <strong>انتخاب فایل</strong> یا کشیدن و رها کردن';
+        var base64 = reader.result.split(',')[1];
+        var fileName = name.replace(/\s+/g, '_') + '_' + title.replace(/\s+/g, '_') + '_' + file.name;
+        var filePath = 'homeworks/' + fileName;
+
+        fetch('https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/' + filePath, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'token ' + GITHUB_TOKEN,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'آپلود تکلیف: ' + name + ' - ' + title,
+            content: base64,
+            branch: 'main'
+          })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.content) {
+            msg.textContent = '✅ تکلیف با موفقیت آپلود شد!';
+            msg.className = 'msg success';
+            document.getElementById('studentName').value = '';
+            document.getElementById('title').value = '';
+            document.getElementById('file').value = '';
+            document.getElementById('fileLabel').innerHTML = '📎 <strong>انتخاب فایل</strong>';
+          } else {
+            msg.textContent = '❌ خطا: ' + (data.message || 'نامشخص');
+            msg.className = 'msg error';
+          }
+        })
+        .catch(function(err) {
+          msg.textContent = '❌ خطای شبکه: ' + err.message;
+          msg.className = 'msg error';
+        });
       };
       reader.readAsDataURL(file);
     }
