@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>سامانه تکلیف - کلاس هفتم</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; margin: 0;
+    }
+    .card {
+      background: white; padding: 40px 30px; border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      width: 90%; max-width: 380px; text-align: center;
+    }
+    .logo { font-size: 50px; margin-bottom: 10px; }
+    h1 { margin: 0 0 5px; font-size: 20px; color: #333; }
+    .sub { color: #888; font-size: 13px; margin: 0 0 25px; }
+    input {
+      width: 100%; padding: 14px; margin: 8px 0;
+      border: 2px solid #ddd; border-radius: 10px;
+      font-size: 15px; background: #f9f9f9;
+    }
+    input:focus { outline: none; border-color: #667eea; background: white; }
+    button {
+      width: 100%; padding: 14px; margin-top: 12px;
+      background: #667eea; color: white; border: none;
+      border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #5568d3; }
+    .error { color: red; font-size: 13px; min-height: 20px; margin: 10px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">📚</div>
+    <h1>سامانه ارسال تکلیف</h1>
+    <p class="sub">کلاس هفتم — آقای غیبی</p>
+    <input type="text" id="username" placeholder="نام کاربری">
+    <input type="password" id="password" placeholder="رمز عبور">
+    <button onclick="login()">ورود</button>
+    <p class="error" id="error"></p>
+  </div>
+
+  <script>
+    var users = {
+      "gheibi": { password: "M7k#9Qp", role: "teacher" },
+      "yazdan_ebrahimi": { password: "a3Xp", role: "student" },
+      "behrad_andaiesh": { password: "c9Qm", role: "student" },
+      "mahan_boromandzade": { password: "e4Rn", role: "student" },
+      "ahoora_mansouri": { password: "g7St", role: "student" },
+      "arian_chokzadegan": { password: "i2Uv", role: "student" },
+      "shayan_porebrahimi": { password: "k5Wx", role: "student" },
+      "arshia_badieneshin": { password: "m8Yz", role: "student" },
+      "amirhossein_sabet": { password: "o3Ac", role: "student" },
+      "amirhossein_ghomshi": { password: "q6Be", role: "student" },
+      "amirhossein_mousavi": { password: "s9Cg", role: "student" },
+      "amirhossein_karimian": { password: "u2Di", role: "student" },
+      "arad_karimi": { password: "w5Ek", role: "student" },
+      "ali_abdolkhani": { password: "y8Fm", role: "student" },
+      "aliborhan_banikhandan": { password: "b1Go", role: "student" },
+      "hirad_sheikhzade": { password: "d4Hq", role: "student" },
+      "mohammadraiin_dehnavi": { password: "f7Is", role: "student" },
+      "mehdifaiaz_asl": { password: "h2Ju", role: "student" },
+      "avesta_hesar": { password: "j5Kw", role: "student" },
+      "amirmohammad_fatolahi": { password: "l8My", role: "student" },
+      "mohammadamin_bahrami": { password: "n3Oa", role: "student" },
+      "keyvan_balipour": { password: "p6Pc", role: "student" },
+      "karen_barati": { password: "r9Qe", role: "student" },
+      "mohammadmehrab_mesbah": { password: "t2Rg", role: "student" },
+      "mohammadjavad_oveidiahvazi": { password: "v5Si", role: "student" },
+      "ahoora_bagherzade": { password: "x8Tk", role: "student" },
+      "aliasghar_satari": { password: "z1Um", role: "student" },
+      "arad_sozangir": { password: "b4Vo", role: "student" }
+    };
+
+    function login() {
+      var u = document.getElementById('username').value.trim();
+      var p = document.getElementById('password').value.trim();
+      var err = document.getElementById('error');
+
+      if (users[u] && users[u].password === p) {
+        localStorage.setItem('role', users[u].role);
+        localStorage.setItem('username', u);
+        window.location.href = users[u].role === 'teacher' ? 'teacher.html' : 'student.html';
+      } else {
+        err.textContent = '❌ نام کاربری یا رمز اشتباهه';
+      }
+    }
+  </script>
+</body>
+</html>
