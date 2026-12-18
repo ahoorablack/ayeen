@@ -41,11 +41,10 @@
   </div>
   <script>
     var defaultUsers = {
-       "amirreza_mirmehdi": { password: "ronaldo", role: "creator" },
-      "ahoora_mansouri": { password: "ahoora2593", role: "creator" },
+      "ahoora_mansouri": { password: "g7St", role: "creator" },
       "gheibi": { password: "M7k#9Qp", role: "teacher" },
       "keyvan_balipour": { password: "p6Pc", role: "assistant" },
-      "mehdi_faiazasl": { password: "h2Ju", role: "assistant" },
+      "mehdifaiaz_asl": { password: "h2Ju", role: "assistant" },
       "yazdan_ebrahimi": { password: "a3Xp", role: "student" },
       "behrad_andaiesh": { password: "c9Qm", role: "student" },
       "mahan_boromandzade": { password: "e4Rn", role: "student" },
@@ -71,18 +70,14 @@
       "aliasghar_satari": { password: "z1Um", role: "student" },
       "arad_sozangir": { password: "b4Vo", role: "student" }
     };
-
     function login() {
       var u = document.getElementById('username').value.trim();
       var p = document.getElementById('password').value.trim();
       var err = document.getElementById('error');
-
       var customPasswords = JSON.parse(localStorage.getItem('customPasswords') || '{}');
       var customRoles = JSON.parse(localStorage.getItem('customRoles') || '{}');
-
       var expectedPassword = customPasswords[u] || (defaultUsers[u] ? defaultUsers[u].password : null);
       var expectedRole = customRoles[u] || (defaultUsers[u] ? defaultUsers[u].role : null);
-
       if (expectedPassword && expectedPassword === p) {
         localStorage.setItem('role', expectedRole);
         localStorage.setItem('username', u);
