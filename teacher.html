@@ -2,56 +2,60 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>تکالیف ارسال‌شده</title>
+  <title>تکالیف از GitHub</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
     body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
     .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 35px 30px; border-radius: 24px; width: 100%; max-width: 750px; text-align: center; }
-    .logo { font-size: 56px; margin-bottom: 10px; }
-    h1 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+    h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
     .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin: 0 0 25px; }
-    .stats { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-    .stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 10px 18px; border-radius: 12px; color: #fff; font-size: 12px; }
-    .stat strong { color: #a5b4fc; font-size: 16px; display: block; }
-    .empty { color: rgba(255,255,255,0.5); padding: 40px 0; font-size: 14px; }
     .hw { border: 1px solid rgba(255,255,255,0.15); padding: 16px; margin: 12px 0; border-radius: 14px; text-align: right; background: rgba(255,255,255,0.05); }
-    .hw-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
-    .hw-header strong { color: #fff; font-size: 14px; }
-    .badge { background: rgba(102,126,234,0.3); color: #a5b4fc; padding: 3px 12px; border-radius: 12px; font-size: 11px; border: 1px solid rgba(102,126,234,0.4); }
-    .hw-body { color: rgba(255,255,255,0.65); font-size: 12px; line-height: 1.9; }
+    .hw-name { color: #fff; font-size: 14px; font-weight: bold; }
+    .hw-file { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 4px; }
     .download { display: inline-block; margin-top: 10px; padding: 7px 16px; background: linear-gradient(135deg, #16a34a, #15803d); color: white; text-decoration: none; border-radius: 8px; font-size: 12px; }
-    button.danger { width: 100%; padding: 13px; margin-top: 22px; background: rgba(220,38,38,0.8); color: white; border: none; border-radius: 12px; font-size: 14px; cursor: pointer; }
+    .empty { color: rgba(255,255,255,0.5); padding: 40px 0; }
     .back-btn { display: inline-block; margin-top: 16px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="logo">👨‍🏫</div>
-    <h1>تکالیف ارسال‌شده</h1>
+    <h1>📋 تکالیف از GitHub</h1>
     <p class="sub">کلاس هفتم</p>
-    <div class="stats" id="stats"></div>
     <div id="list">در حال بارگذاری...</div>
-    <button class="danger" onclick="clearAll()">🗑️ پاک کردن همه تکالیف</button>
-    <br>
     <a href="menu.html" class="back-btn">← بازگشت به خانه</a>
   </div>
+
   <script>
-    if (localStorage.getItem('role') !== 'teacher' && localStorage.getItem('role') !== 'assistant' && localStorage.getItem('role') !== 'creator') window.location.href = 'index.html';
-    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-    function render() {
-      var homeworks = JSON.parse(localStorage.getItem('homeworks') || '[]');
-      var list = document.getElementById('list');
-      var stats = document.getElementById('stats');
-      if (homeworks.length === 0) { stats.innerHTML = ''; list.innerHTML = '<p class="empty">هنوز هیچ تکلیفی ارسال نشده 📭</p>'; return; }
-      var students = new Set(homeworks.map(function(h) { return h.username; }));
-      stats.innerHTML = '<div class="stat"><strong>' + homeworks.length + '</strong>تکلیف</div><div class="stat"><strong>' + students.size + '</strong>دانش‌آموز</div>';
-      homeworks.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
-      list.innerHTML = homeworks.map(function(hw) {
-        return '<div class="hw"><div class="hw-header"><strong>' + escapeHtml(hw.studentName) + '</strong><span class="badge">' + escapeHtml(hw.title) + '</span></div><div class="hw-body">👤 ' + escapeHtml(hw.username) + '<br>📎 ' + escapeHtml(hw.fileName) + ' — ' + (hw.fileSize / 1024).toFixed(1) + ' KB<br>🕐 ' + new Date(hw.date).toLocaleString('fa-IR') + '</div><a class="download" href="' + hw.fileData + '" download="' + escapeHtml(hw.fileName) + '">⬇️ دانلود فایل</a></div>';
-      }).join('');
+    // ⚠️ این سه خط رو با اطلاعات خودت عوض کن
+    const GITHUB_TOKEN = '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';
+    const GITHUB_OWNER = 'ahoorablack';
+    const GITHUB_REPO = 'ayeen';
+
+    if (localStorage.getItem('role') !== 'teacher' && localStorage.getItem('role') !== 'assistant' && localStorage.getItem('role') !== 'creator') {
+      window.location.href = 'index.html';
     }
-    function clearAll() { if (confirm('مطمئنی همه تکالیف پاک بشن؟')) { localStorage.removeItem('homeworks'); render(); } }
-    render();
+
+    fetch('https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/homeworks', {
+      headers: { 'Authorization': 'token ' + GITHUB_TOKEN }
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(files) {
+      var list = document.getElementById('list');
+      if (!Array.isArray(files) || files.length === 0) {
+        list.innerHTML = '<p class="empty">هنوز تکلیفی آپلود نشده 📭</p>';
+        return;
+      }
+      list.innerHTML = files.map(function(f) {
+        return '<div class="hw">' +
+          '<div class="hw-name">' + f.name + '</div>' +
+          '<div class="hw-file">حجم: ' + (f.size / 1024).toFixed(1) + ' KB</div>' +
+          '<a class="download" href="' + f.download_url + '" target="_blank">⬇️ دانلود / مشاهده</a>' +
+        '</div>';
+      }).join('');
+    })
+    .catch(function(err) {
+      document.getElementById('list').innerHTML = '<p class="empty">❌ خطا: ' + err.message + '</p>';
+    });
   </script>
 </body>
 </html>
