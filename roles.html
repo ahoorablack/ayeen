@@ -38,9 +38,11 @@
       "arad_sozangir": "student"
     };
 
+    var customRoles = JSON.parse(localStorage.getItem('customRoles') || '{}');
+
     var list = document.getElementById('list');
     list.innerHTML = Object.keys(defaultRoles).map(function(u) {
-      var currentRole = localStorage.getItem('role_' + u) || defaultRoles[u];
+      var currentRole = customRoles[u] || defaultRoles[u];
       return '<div class="row"><span>' + u + '</span>' +
         '<select id="role_' + u + '">' +
           '<option value="student"' + (currentRole === 'student' ? ' selected' : '') + '>دانش‌آموز</option>' +
@@ -53,7 +55,8 @@
 
     function changeRole(u) {
       var newRole = document.getElementById('role_' + u).value;
-      localStorage.setItem('role_' + u, newRole);
+      customRoles[u] = newRole;
+      localStorage.setItem('customRoles', JSON.stringify(customRoles));
       alert('✅ نقش ' + u + ' به ' + newRole + ' تغییر کرد');
     }
   </script>
