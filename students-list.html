@@ -6,15 +6,14 @@
   <style>
     * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
     body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 35px 30px; border-radius: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); width: 100%; max-width: 600px; text-align: center; }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 35px 30px; border-radius: 24px; width: 100%; max-width: 600px; text-align: center; }
     h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
     .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 25px; }
-    .student { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 12px 16px; margin: 8px 0; border-radius: 12px; color: #fff; font-size: 13px; }
-    .num { background: rgba(102,126,234,0.3); color: #a5b4fc; width: 28px; height: 28px; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 12px; font-weight: bold; }
-    .name { flex: 1; text-align: right; padding-right: 12px; }
+    .student { display: flex; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 12px 16px; margin: 8px 0; border-radius: 12px; color: #fff; font-size: 13px; }
+    .num { background: rgba(102,126,234,0.3); color: #a5b4fc; width: 28px; height: 28px; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 12px; font-weight: bold; margin-left: 12px; }
+    .name { flex: 1; text-align: right; }
     .user { color: rgba(255,255,255,0.4); font-size: 11px; }
     .logout { display: inline-block; margin-top: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
-    .logout:hover { color: #fff; }
   </style>
 </head>
 <body>
@@ -22,32 +21,12 @@
     <h1>👥 لیست دانش‌آموزان</h1>
     <p class="sub">کلاس هفتم — ۲۷ نفر</p>
     <div id="list"></div>
-    <a href="menu.html" class="logout">← بازگشت به منو</a>
+    <a href="menu.html" class="logout">← بازگشت به خانه</a>
   </div>
-
   <script>
-    if (localStorage.getItem('role') !== 'teacher') window.location.href = 'index.html';
-
-    var students = [
-      "یزدان ابراهیمی", "بهراد اندایش", "ماهان برومندزاده", "اهورا منصوری",
-      "آرین چوک‌زادگان", "شایان پورابراهیمی", "آرشیا بادی‌نشین", "امیرحسین ثابت",
-      "امیرحسین قمشی", "امیرحسین موسوی", "امیرحسین کریمیان", "آراد کریمی",
-      "علی عبدالخانی", "علی‌برهان بانی‌خواندان", "هیراد شیخ‌زاده", "محمدرایین دهنوی",
-      "مهدی فیاض‌اصل", "اوستا حصار", "امیرمحمد فتح‌اللهی", "محمدامین بهرامی",
-      "کیوان بالی‌پور", "کارن براتی", "محمد‌محراب مصباح", "محمدجواد عویدی‌اهوازی",
-      "اهورا باقرزاده", "علی‌اصغر ستاری", "آراد سازنگیر"
-    ];
-
-    var usernames = [
-      "yazdan_ebrahimi", "behrad_andaiesh", "mahan_boromandzade", "ahoora_mansouri",
-      "arian_chokzadegan", "shayan_porebrahimi", "arshia_badieneshin", "amirhossein_sabet",
-      "amirhossein_ghomshi", "amirhossein_mousavi", "amirhossein_karimian", "arad_karimi",
-      "ali_abdolkhani", "aliborhan_banikhandan", "hirad_sheikhzade", "mohammadraiin_dehnavi",
-      "mehdifaiaz_asl", "avesta_hesar", "amirmohammad_fatolahi", "mohammadamin_bahrami",
-      "keyvan_balipour", "karen_barati", "mohammadmehrab_mesbah", "mohammadjavad_oveidiahvazi",
-      "ahoora_bagherzade", "aliasghar_satari", "arad_sozangir"
-    ];
-
+    if (localStorage.getItem('role') !== 'teacher' && localStorage.getItem('role') !== 'assistant' && localStorage.getItem('role') !== 'creator') window.location.href = 'index.html';
+    var students = ["یزدان ابراهیمی", "بهراد اندایش", "ماهان برومندزاده", "اهورا منصوری", "آرین چوک‌زادگان", "شایان پورابراهیمی", "آرشیا بادی‌نشین", "امیرحسین ثابت", "امیرحسین قمشی", "امیرحسین موسوی", "امیرحسین کریمیان", "آراد کریمی", "علی عبدالخانی", "علی‌برهان بانی‌خواندان", "هیراد شیخ‌زاده", "محمدرایین دهنوی", "مهدی فیاض‌اصل", "اوستا حصار", "امیرمحمد فتح‌اللهی", "محمدامین بهرامی", "کیوان بالی‌پور", "کارن براتی", "محمد‌محراب مصباح", "محمدجواد عویدی‌اهوازی", "اهورا باقرزاده", "علی‌اصغر ستاری", "آراد سازنگیر"];
+    var usernames = ["yazdan_ebrahimi", "behrad_andaiesh", "mahan_boromandzade", "ahoora_mansouri", "arian_chokzadegan", "shayan_porebrahimi", "arshia_badieneshin", "amirhossein_sabet", "amirhossein_ghomshi", "amirhossein_mousavi", "amirhossein_karimian", "arad_karimi", "ali_abdolkhani", "aliborhan_banikhandan", "hirad_sheikhzade", "mohammadraiin_dehnavi", "mehdifaiaz_asl", "avesta_hesar", "amirmohammad_fatolahi", "mohammadamin_bahrami", "keyvan_balipour", "karen_barati", "mohammadmehrab_mesbah", "mohammadjavad_oveidiahvazi", "ahoora_bagherzade", "aliasghar_satari", "arad_sozangir"];
     document.getElementById('list').innerHTML = students.map(function(name, i) {
       return '<div class="student"><span class="num">' + (i + 1) + '</span><span class="name">' + name + '<br><span class="user">' + usernames[i] + '</span></span></div>';
     }).join('');
