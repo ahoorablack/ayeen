@@ -24,7 +24,6 @@
   </div>
   <script>
     if (localStorage.getItem('role') !== 'creator') window.location.href = 'index.html';
-
     var defaultRoles = {
       "ahoora_mansouri": "creator", "gheibi": "teacher", "keyvan_balipour": "assistant",
       "mehdifaiaz_asl": "assistant", "yazdan_ebrahimi": "student", "behrad_andaiesh": "student",
@@ -37,9 +36,7 @@
       "mohammadjavad_oveidiahvazi": "student", "ahoora_bagherzade": "student", "aliasghar_satari": "student",
       "arad_sozangir": "student"
     };
-
     var customRoles = JSON.parse(localStorage.getItem('customRoles') || '{}');
-
     var list = document.getElementById('list');
     list.innerHTML = Object.keys(defaultRoles).map(function(u) {
       var currentRole = customRoles[u] || defaultRoles[u];
@@ -52,7 +49,6 @@
         '</select>' +
         '<button onclick="changeRole(\'' + u + '\')">ذخیره</button></div>';
     }).join('');
-
     function changeRole(u) {
       var newRole = document.getElementById('role_' + u).value;
       customRoles[u] = newRole;
