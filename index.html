@@ -3,101 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سامانه تکلیف - کلاس هفتم</title>
+  <title>آیین | ورود</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
-    body {
-      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-      display: flex; justify-content: center; align-items: center;
-      min-height: 100vh; padding: 20px; overflow: hidden;
-    }
-    .bubble {
-      position: fixed; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.15), rgba(255,255,255,0));
-      animation: float 15s infinite ease-in-out; pointer-events: none;
-    }
+    body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; overflow: hidden; }
+    .bubble { position: fixed; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.15), rgba(255,255,255,0)); animation: float 15s infinite ease-in-out; pointer-events: none; }
     .bubble:nth-child(1) { width: 300px; height: 300px; top: -100px; right: -100px; }
     .bubble:nth-child(2) { width: 200px; height: 200px; bottom: -80px; left: -80px; animation-delay: -5s; }
     .bubble:nth-child(3) { width: 150px; height: 150px; top: 50%; left: 10%; animation-delay: -10s; }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-30px) scale(1.1); }
-    }
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 45px 35px; border-radius: 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-      width: 100%; max-width: 420px; text-align: center;
-      position: relative; z-index: 1; animation: slideUp 0.7s ease-out;
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .logo {
-      font-size: 64px; margin-bottom: 12px;
-      animation: bounce 2.5s ease-in-out infinite;
-      filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.6));
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    h1 { margin: 0 0 8px; font-size: 22px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.1); } }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 45px 35px; border-radius: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); width: 100%; max-width: 420px; text-align: center; position: relative; z-index: 1; animation: slideUp 0.7s ease-out; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .logo { font-size: 64px; margin-bottom: 12px; animation: bounce 2.5s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(102,126,234,0.6)); }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #fff; }
     .sub { color: rgba(255,255,255,0.6); font-size: 13px; margin: 0 0 28px; }
     .input-group { position: relative; margin: 12px 0; }
-    .input-icon {
-      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-      font-size: 18px; opacity: 0.7; pointer-events: none;
-    }
-    input {
-      width: 100%; padding: 15px 48px 15px 16px;
-      border: 2px solid rgba(255,255,255,0.15);
-      border-radius: 14px; font-size: 15px;
-      background: rgba(255,255,255,0.08); color: #fff; transition: all 0.25s;
-    }
+    .input-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; opacity: 0.7; pointer-events: none; }
+    input { width: 100%; padding: 15px 48px 15px 16px; border: 2px solid rgba(255,255,255,0.15); border-radius: 14px; font-size: 15px; background: rgba(255,255,255,0.08); color: #fff; transition: all 0.25s; }
     input::placeholder { color: rgba(255,255,255,0.4); }
-    input:focus {
-      outline: none; border-color: #667eea;
-      background: rgba(255,255,255,0.12);
-      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
-    }
-    button {
-      width: 100%; padding: 15px; margin-top: 14px;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white; border: none; border-radius: 14px;
-      font-size: 16px; font-weight: bold; cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
-    }
-    button:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6); }
-    button:active { transform: translateY(0); }
+    input:focus { outline: none; border-color: #667eea; background: rgba(255,255,255,0.12); box-shadow: 0 0 0 4px rgba(102,126,234,0.2); }
+    button { width: 100%; padding: 15px; margin-top: 14px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 14px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.2s; box-shadow: 0 8px 25px rgba(102,126,234,0.4); }
+    button:hover { transform: translateY(-2px); }
     .error { color: #ff6b6b; font-size: 13px; min-height: 20px; margin: 12px 0 0; font-weight: bold; }
-    .error.shake { animation: shake 0.4s; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
-    .footer {
-      margin-top: 24px; padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.4); font-size: 11px;
-    }
+    .footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); font-size: 11px; }
   </style>
 </head>
 <body>
   <div class="bubble"></div>
   <div class="bubble"></div>
   <div class="bubble"></div>
-
   <div class="card">
     <div class="logo">📚</div>
     <h1>سامانه ارسال تکلیف</h1>
     <p class="sub">کلاس هفتم</p>
-
     <div class="input-group">
       <span class="input-icon">👤</span>
       <input type="text" id="username" placeholder="نام کاربری">
@@ -106,15 +45,15 @@
       <span class="input-icon">🔒</span>
       <input type="password" id="password" placeholder="رمز عبور">
     </div>
-
     <button onclick="login()">ورود به سامانه</button>
     <p class="error" id="error"></p>
     <div class="footer">© سامانه تکلیف — کلاس هفتم</div>
   </div>
-
   <script>
     var users = {
       "gheibi": { password: "M7k#9Qp", role: "teacher" },
+      "keyvan_balipour": { password: "p6Pc", role: "assistant" },
+      "mehdifaiaz_asl": { password: "h2Ju", role: "assistant" },
       "yazdan_ebrahimi": { password: "a3Xp", role: "student" },
       "behrad_andaiesh": { password: "c9Qm", role: "student" },
       "mahan_boromandzade": { password: "e4Rn", role: "student" },
@@ -131,11 +70,9 @@
       "aliborhan_banikhandan": { password: "b1Go", role: "student" },
       "hirad_sheikhzade": { password: "d4Hq", role: "student" },
       "mohammadraiin_dehnavi": { password: "f7Is", role: "student" },
-      "mehdifaiaz_asl": { password: "h2Ju", role: "student" },
       "avesta_hesar": { password: "j5Kw", role: "student" },
       "amirmohammad_fatolahi": { password: "l8My", role: "student" },
       "mohammadamin_bahrami": { password: "n3Oa", role: "student" },
-      "keyvan_balipour": { password: "p6Pc", role: "student" },
       "karen_barati": { password: "r9Qe", role: "student" },
       "mohammadmehrab_mesbah": { password: "t2Rg", role: "student" },
       "mohammadjavad_oveidiahvazi": { password: "v5Si", role: "student" },
@@ -143,20 +80,16 @@
       "aliasghar_satari": { password: "z1Um", role: "student" },
       "arad_sozangir": { password: "b4Vo", role: "student" }
     };
-
     function login() {
       var u = document.getElementById('username').value.trim();
       var p = document.getElementById('password').value.trim();
       var err = document.getElementById('error');
-
       if (users[u] && users[u].password === p) {
         localStorage.setItem('role', users[u].role);
         localStorage.setItem('username', u);
         window.location.href = 'menu.html';
       } else {
         err.textContent = '❌ نام کاربری یا رمز اشتباهه';
-        err.classList.add('shake');
-        setTimeout(function() { err.classList.remove('shake'); }, 400);
       }
     }
   </script>
