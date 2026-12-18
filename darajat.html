@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>درجات</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); padding: 30px; border-radius: 24px; width: 100%; max-width: 600px; text-align: center; }
+    h1 { color: #fff; font-size: 20px; margin-bottom: 6px; }
+    .sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 20px; }
+    .section-title { color: #a5b4fc; font-size: 13px; font-weight: bold; text-align: right; margin: 18px 0 8px; padding-right: 4px; }
+    .row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 10px 14px; margin: 6px 0; border-radius: 12px; color: #fff; font-size: 13px; }
+    .row .name { text-align: right; flex: 1; }
+    .row .user { color: rgba(255,255,255,0.4); font-size: 11px; }
+    .row .tag { font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+    .tag.student { background: rgba(102,126,234,0.3); color: #a5b4fc; }
+    .tag.assistant { background: rgba(251,191,36,0.2); color: #fbbf24; }
+    .tag.teacher { background: rgba(74,222,128,0.2); color: #4ade80; }
+    .tag.creator { background: rgba(220,38,38,0.3); color: #f87171; }
+    .back-btn { display: inline-block; margin-top: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📊 درجات</h1>
+    <p class="sub">لیست همه کاربران — کلاس هفتم</p>
+
+    <div class="section-title">👨‍🏫 معلم</div>
+    <div id="teachers"></div>
+
+    <div class="section-title">🤝 همیار معلم</div>
+    <div id="assistants"></div>
+
+    <div class="section-title">🧑‍🎓 دانش‌آموزان</div>
+    <div id="students"></div>
+
+    <a href="menu.html" class="back-btn">← بازگشت به خانه</a>
+  </div>
+
+  <script>
+    var role = localStorage.getItem('role');
+    if (!role) window.location.href = 'index.html';
+
+    var users = [
+      { name: "آقای غیبی", user: "gheibi", role: "teacher" },
+      { name: "کیوان بالی‌پور", user: "keyvan_balipour", role: "assistant" },
+      { name: "مهدی فیاض‌اصل", user: "mehdifaiaz_asl", role: "assistant" },
+
+      { name: "یزدان ابراهیمی", user: "yazdan_ebrahimi", role: "student" },
+      { name: "بهراد اندایش", user: "behrad_andaiesh", role: "student" },
+      { name: "ماهان برومندزاده", user: "mahan_boromandzade", role: "student" },
+      { name: "اهورا منصوری", user: "ahoora_mansouri", role: "creator" },
+      { name: "آرین چوک‌زادگان", user: "arian_chokzadegan", role: "student" },
+      { name: "شایان پورابراهیمی", user: "shayan_porebrahimi", role: "student" },
+      { name: "آرشیا بادی‌نشین", user: "arshia_badieneshin", role: "student" },
+      { name: "امیرحسین ثابت", user: "amirhossein_sabet", role: "student" },
+      { name: "امیرحسین قمشی", user: "amirhossein_ghomshi", role: "student" },
+      { name: "امیرحسین موسوی", user: "amirhossein_mousavi", role: "student" },
+      { name: "امیرحسین کریمیان", user: "amirhossein_karimian", role: "student" },
+      { name: "آراد کریمی", user: "arad_karimi", role: "student" },
+      { name: "علی عبدالخانی", user: "ali_abdolkhani", role: "student" },
+      { name: "علی‌برهان بانی‌خواندان", user: "aliborhan_banikhandan", role: "student" },
+      { name: "هیراد شیخ‌زاده", user: "hirad_sheikhzade", role: "student" },
+      { name: "محمدرایین دهنوی", user: "mohammadraiin_dehnavi", role: "student" },
+      { name: "اوستا حصار", user: "avesta_hesar", role: "student" },
+      { name: "امیرمحمد فتح‌اللهی", user: "amirmohammad_fatolahi", role: "student" },
+      { name: "محمدامین بهرامی", user: "mohammadamin_bahrami", role: "student" },
+      { name: "کارن براتی", user: "karen_barati", role: "student" },
+      { name: "محمد‌محراب مصباح", user: "mohammadmehrab_mesbah", role: "student" },
+      { name: "محمدجواد عویدی‌اهوازی", user: "mohammadjavad_oveidiahvazi", role: "student" },
+      { name: "اهورا باقرزاده", user: "ahoora_bagherzade", role: "student" },
+      { name: "علی‌اصغر ستاری", user: "aliasghar_satari", role: "student" },
+      { name: "آراد سازنگیر", user: "arad_sozangir", role: "student" }
+    ];
+
+    function tagFor(role) {
+      if (role === 'creator') return '<span class="tag creator">سازنده</span>';
+      if (role === 'teacher') return '<span class="tag teacher">معلم</span>';
+      if (role === 'assistant') return '<span class="tag assistant">همیار معلم</span>';
+      return '<span class="tag student">دانش‌آموز</span>';
+    }
+
+    function renderList(arr) {
+      return arr.map(function(u) {
+        return '<div class="row">' +
+          '<span class="name">' + u.name + '<br><span class="user">' + u.user + '</span></span>' +
+          tagFor(u.role) +
+        '</div>';
+      }).join('');
+    }
+
+    document.getElementById('teachers').innerHTML = renderList(users.filter(function(u) { return u.role === 'teacher'; }));
+    document.getElementById('assistants').innerHTML = renderList(users.filter(function(u) { return u.role === 'assistant'; }));
+    document.getElementById('students').innerHTML = renderList(users.filter(function(u) { return u.role === 'student' || u.role === 'creator'; }));
+  </script>
+</body>
+</html>
