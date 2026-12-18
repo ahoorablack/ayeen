@@ -76,10 +76,11 @@
       var p = document.getElementById('password').value.trim();
       var err = document.getElementById('error');
 
-      var savedPassword = localStorage.getItem('pw_' + u);
-      var savedRole = localStorage.getItem('role_' + u);
-      var expectedPassword = savedPassword || (defaultUsers[u] ? defaultUsers[u].password : null);
-      var expectedRole = savedRole || (defaultUsers[u] ? defaultUsers[u].role : null);
+      var customPasswords = JSON.parse(localStorage.getItem('customPasswords') || '{}');
+      var customRoles = JSON.parse(localStorage.getItem('customRoles') || '{}');
+
+      var expectedPassword = customPasswords[u] || (defaultUsers[u] ? defaultUsers[u].password : null);
+      var expectedRole = customRoles[u] || (defaultUsers[u] ? defaultUsers[u].role : null);
 
       if (expectedPassword && expectedPassword === p) {
         localStorage.setItem('role', expectedRole);
