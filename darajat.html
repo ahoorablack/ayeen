@@ -25,28 +25,21 @@
   <div class="card">
     <h1>📊 درجات</h1>
     <p class="sub">لیست همه کاربران — کلاس هفتم</p>
-
     <div class="section-title">👨‍🏫 معلم</div>
     <div id="teachers"></div>
-
     <div class="section-title">🤝 همیار معلم</div>
     <div id="assistants"></div>
-
     <div class="section-title">🧑‍🎓 دانش‌آموزان</div>
     <div id="students"></div>
-
     <a href="menu.html" class="back-btn">← بازگشت به خانه</a>
   </div>
-
   <script>
     var role = localStorage.getItem('role');
     if (!role) window.location.href = 'index.html';
-
     var users = [
       { name: "آقای غیبی", user: "gheibi", role: "teacher" },
       { name: "کیوان بالی‌پور", user: "keyvan_balipour", role: "assistant" },
-      { name: "مهدی فیاض‌اصل", user: "mehdi_faiazasl", role: "assistant" },
-
+      { name: "مهدی فیاض‌اصل", user: "mehdifaiaz_asl", role: "assistant" },
       { name: "یزدان ابراهیمی", user: "yazdan_ebrahimi", role: "student" },
       { name: "بهراد اندایش", user: "behrad_andaiesh", role: "student" },
       { name: "ماهان برومندزاده", user: "mahan_boromandzade", role: "student" },
@@ -73,23 +66,17 @@
       { name: "علی‌اصغر ستاری", user: "aliasghar_satari", role: "student" },
       { name: "آراد سازنگیر", user: "arad_sozangir", role: "student" }
     ];
-
     function tagFor(role) {
       if (role === 'creator') return '<span class="tag creator">سازنده</span>';
       if (role === 'teacher') return '<span class="tag teacher">معلم</span>';
       if (role === 'assistant') return '<span class="tag assistant">همیار معلم</span>';
       return '<span class="tag student">دانش‌آموز</span>';
     }
-
     function renderList(arr) {
       return arr.map(function(u) {
-        return '<div class="row">' +
-          '<span class="name">' + u.name + '<br><span class="user">' + u.user + '</span></span>' +
-          tagFor(u.role) +
-        '</div>';
+        return '<div class="row"><span class="name">' + u.name + '<br><span class="user">' + u.user + '</span></span>' + tagFor(u.role) + '</div>';
       }).join('');
     }
-
     document.getElementById('teachers').innerHTML = renderList(users.filter(function(u) { return u.role === 'teacher'; }));
     document.getElementById('assistants').innerHTML = renderList(users.filter(function(u) { return u.role === 'assistant'; }));
     document.getElementById('students').innerHTML = renderList(users.filter(function(u) { return u.role === 'student' || u.role === 'creator'; }));
